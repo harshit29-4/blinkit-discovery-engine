@@ -397,7 +397,7 @@ gh workflow run collect.yml -f mode=backfill -f source=all
 | ✅ | **Part 2 interviews (V9)**: done, 6 interviews; [summary and notes](interviews/v9-summary.md) in the repo; verdicts on the Validation page | | |
 | 4 | **Semantic search for the Ask agent** (embeddings already exist for tagged entries; extend to all relevant ones) | Keyword search misses paraphrases ("stale", "not fresh", "old stock") | Medium |
 | 5 | **Fix weak tags**: rewrite funnel stage and category behaviour definitions with examples, or drop them in favour of reliable fields | κ 0.2–0.3: not usable for decisions | Small |
-| ✅ | **Part 4 MVP built**: Blinkit-style app concept "Will it suit you?" at https://will-it-suit-me.vercel.app (code in `mvp/`, see [mvp/README.md](../mvp/README.md)) | | |
+| ✅ | **Part 4 MVP built**: Blinkit-style app concept "Will it suit you?" at https://will-it-suit-me.vercel.app (code in its own repo since 1 Dec 2026: [harshit29-4/will-it-suit-me](https://github.com/harshit29-4/will-it-suit-me); its database tables stay in this project's Supabase, migrations 0018 and 0019) | | |
 | ✅ | **Deck**: the 10-slide [NL Blinkit.pdf](../deck/NL%20Blinkit.pdf), made in Canva; slide 4 links to the interview summary | | |
 | Next | **Usability round**: 3–5 short sessions on the MVP (the usage log records card checks, shares, cart adds and first-category orders) | No sessions with real shoppers yet | Medium |
 | Later | Forums / X / Instagram, competitor comparison (Zepto, Instamart), alerts when a theme grows week over week | Nice to have | Medium |
