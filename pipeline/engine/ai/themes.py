@@ -106,14 +106,24 @@ def name_theme(groq: GroqClient, stats: dict, quotes: list[str]) -> dict[str, An
         "top_barriers": [vocab["barriers"].get(k, k) for k, _ in stats["top_barriers"]],
         "top_categories": [vocab["categories"].get(k, k) for k, _ in stats["top_categories"]],
     }
-    res = groq.chat_json(model=prompts.MODEL_TAGGING, system=NAMER_SYSTEM, stage="theme_naming", items=1,
-                         user=json.dumps({"statistics": readable, "quotes": quotes}, ensure_ascii=False),
-                         max_tokens=900)
-    d = res.data if isinstance(res.data, dict) else {}
-    name = str(d.get("name") or "").strip()[:80]
-    desc = str(d.get("description") or "").strip()[:400]
-    if not name or not desc:
-        raise ModelOutputError("theme without name or description")
+    # One retry: an occasional malformed reply (invalid JSON, or no name/description) used to abort the
+    # whole run, so themes went unpublished from 25 to 27 Nov 2026 although the next call usually works.
+    for attempt in range(2):
+        try:
+            res = groq.chat_json(model=prompts.MODEL_TAGGING, system=NAMER_SYSTEM, stage="theme_naming", items=1,
+                                 user=json.dumps({"statistics": readable, "quotes": quotes}, ensure_ascii=False),
+                                 max_tokens=900 if attempt == 0 else 1500)
+        except ModelOutputError:
+            if attempt:
+                raise
+            continue
+        d = res.data if isinstance(res.data, dict) else {}
+        name = str(d.get("name") or "").strip()[:80]
+        desc = str(d.get("description") or "").strip()[:400]
+        if name and desc:
+            break
+        if attempt:
+            raise ModelOutputError("theme without name or description")
     kind = d.get("kind") if d.get("kind") in KINDS else "general_friction"
     qs = sorted({int(q) for q in (d.get("questions") or []) if str(q).isdigit() and 1 <= int(q) <= 8})
     return {"name": name, "description": desc, "kind": kind, "questions": qs}
