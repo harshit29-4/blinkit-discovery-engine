@@ -1,6 +1,6 @@
 # Part 1: making the engine AI-powered (gap audit + build plan)
 
-2026-11-23. Status: **phase A built and deployed** (see WALKTHROUGH §3); phases B–E planned. It refines §5–§9 of [part1-architecture.md](part1-architecture.md) using what we now know: real data volumes, Groq limits, the live site.
+2026-11-23. Status: **phase A built and deployed** (see WALKTHROUGH §3); phases B–E planned. It refines §5–§9 of [part1-architecture.md](https://github.com/harshit29-4/will-it-suit-me/blob/main/docs/part1-architecture.md) using what we now know: real data volumes, Groq limits, the live site.
 
 ## 1. Honest audit: where we are
 

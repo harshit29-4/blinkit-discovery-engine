@@ -7,10 +7,10 @@ Your reference guide to how this project works and why it's built this way. It's
 Blinkit wants more monthly active customers to buy from at least one **new category** each month. Before proposing anything, we built an engine that reads public user conversations (Play Store, App Store, Reddit). It tags them with an LLM (Groq), finds recurring themes, and has an **insight engine**: you ask a question (the 8 research questions are one click away) and an AI agent looks up the evidence and answers with checked numbers and cited quotes. It also measures how trustworthy those answers are, automatically, with no human in the loop.
 
 - **Interview preparation (every how / why / which API, with model answers): `INTERVIEW-QA.md`, kept outside the repo in `Blinkit/02-private-research/`**
-- Part 2 interview kit (hypotheses from the engine, screener, script, note template): [part2-interview-guide.md](part2-interview-guide.md)
-- Part 2 interviews: [verdicts and findings (V9 summary)](interviews/v9-summary.md), with the six notes alongside ([P1](interviews/interview-1.md) to [P6](interviews/interview-6.md))
-- Final 10-slide deck: [NL Blinkit.pdf](../deck/NL%20Blinkit.pdf)
-- Architecture and decisions: [part1-architecture.md](part1-architecture.md)
+- Part 2 interview kit (hypotheses from the engine, screener, script, note template): [part2-interview-guide.md](https://github.com/harshit29-4/will-it-suit-me/blob/main/docs/part2-interview-guide.md)
+- Part 2 interviews: [verdicts and findings (V9 summary)](https://github.com/harshit29-4/will-it-suit-me/blob/main/docs/interviews/v9-summary.md), with the six notes alongside
+- Final 10-slide deck: [NL Blinkit.pdf](https://github.com/harshit29-4/will-it-suit-me/blob/main/deck/NL%20Blinkit.pdf)
+- Architecture and decisions: [part1-architecture.md](https://github.com/harshit29-4/will-it-suit-me/blob/main/docs/part1-architecture.md)
 - What we learned from other projects: [reference-review.md](reference-review.md)
 - Repo: https://github.com/harshit29-4/blinkit-discovery-engine
 
@@ -271,7 +271,7 @@ Code: `pipeline/engine/ai/validation.py`. Metrics are computed **in code** from 
 | V6 Keyword recall | Control-sample relevance rate vs candidate relevance rate | Estimated % of relevant feedback the keyword screen captures |
 | V7 Stability | Weekly: production tagger re-tags a fixed 100-entry panel | Exact agreement (sentiment, funnel stage), barrier overlap |
 | V8 Translation | Second model family scores each translation | % passed |
-| V9 Human | Part 2 interviews | Done: 6 interviews. H1 contradicted, H2 confirmed (narrowed to produce ripeness), H3 unclear, H4 confirmed for routine orders, H5 unclear, H6 confirmed. Notes and summary in [docs/interviews/](interviews/v9-summary.md); verdicts on the Validation page |
+| V9 Human | Part 2 interviews | Done: 6 interviews. H1 contradicted, H2 confirmed (narrowed to produce ripeness), H3 unclear, H4 confirmed for routine orders, H5 unclear, H6 confirmed. Notes and summary in [will-it-suit-me/docs/interviews](https://github.com/harshit29-4/will-it-suit-me/blob/main/docs/interviews/v9-summary.md); verdicts on the Validation page |
 | V10 Answer checks | Every Ask answer: citations valid, numbers traced to the data, support score from a second model | % of answers passing, mean support score |
 
 **Cohen's κ in one line:** how much two raters agree beyond what they'd agree by chance (1 = perfect, 0 = chance). For list fields it's computed per label (present/absent) and averaged over labels with enough examples.
@@ -394,10 +394,10 @@ gh workflow run collect.yml -f mode=backfill -f source=all
 | ✅ | **Raise keyword-screen recall**: done 2026-11-24 with the learned screen (28% → 78%) | | |
 | 1 | **Relevance-gate throughput**: ~39,000 entries wait for the AI gate at ~900/day. Options: use the learned screen's high-confidence scores (≥ 0.9 or ≤ 0.1) to skip the gate for clear cases (needs a measured error rate first), or run the gate on Gemini's spare quota | The tagged sample grows slowly | Medium |
 | 2 | **Grow the tagged sample** using the Gemini quota for tagging on days the chat is quiet, or batch more entries per call | 442 tagged entries means ±4.7-point margins; segment and discovery questions need more | Small–medium |
-| ✅ | **Part 2 interviews (V9)**: done, 6 interviews; [summary and notes](interviews/v9-summary.md) in the repo; verdicts on the Validation page | | |
+| ✅ | **Part 2 interviews (V9)**: done, 6 interviews; [summary and notes](https://github.com/harshit29-4/will-it-suit-me/blob/main/docs/interviews/v9-summary.md) in the MVP repo; verdicts on the Validation page | | |
 | 4 | **Semantic search for the Ask agent** (embeddings already exist for tagged entries; extend to all relevant ones) | Keyword search misses paraphrases ("stale", "not fresh", "old stock") | Medium |
 | 5 | **Fix weak tags**: rewrite funnel stage and category behaviour definitions with examples, or drop them in favour of reliable fields | κ 0.2–0.3: not usable for decisions | Small |
-| ✅ | **Part 4 MVP built**: Blinkit-style app concept "Will it suit you?" at https://will-it-suit-me.vercel.app (code in its own repo since 1 Dec 2026: [harshit29-4/will-it-suit-me](https://github.com/harshit29-4/will-it-suit-me); its database tables stay in this project's Supabase, migrations 0018 and 0019) | | |
-| ✅ | **Deck**: the 10-slide [NL Blinkit.pdf](../deck/NL%20Blinkit.pdf), made in Canva; slide 4 links to the interview summary | | |
+| ✅ | **Part 4 MVP built**: Blinkit-style app concept "Will it suit you?" at https://will-it-suit-me.vercel.app (code in its own repo since 1 Dec 2026: [harshit29-4/will-it-suit-me](https://github.com/harshit29-4/will-it-suit-me); its database tables are in this project's Supabase; their migrations, 0018 and 0019, moved with it) | | |
+| ✅ | **Deck**: the 10-slide [NL Blinkit.pdf](https://github.com/harshit29-4/will-it-suit-me/blob/main/deck/NL%20Blinkit.pdf), made in Canva, in the MVP repo; slide 4 links to the interview summary | | |
 | Next | **Usability round**: 3–5 short sessions on the MVP (the usage log records card checks, shares, cart adds and first-category orders) | No sessions with real shoppers yet | Medium |
 | Later | Forums / X / Instagram, competitor comparison (Zepto, Instamart), alerts when a theme grows week over week | Nice to have | Medium |
