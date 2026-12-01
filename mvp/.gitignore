@@ -1,4 +1,0 @@
-.vercel
-.env*
-eval/progress.json
-*.tsbuildinfo

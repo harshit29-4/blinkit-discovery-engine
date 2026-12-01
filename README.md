@@ -8,6 +8,6 @@ An AI-powered research engine that analyses public user feedback about Blinkit a
 - Interviews (6) and their verdicts: [docs/interviews/v9-summary.md](docs/interviews/v9-summary.md)
 - Architecture: [docs/part1-architecture.md](docs/part1-architecture.md)
 - Walkthrough: [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md)
-- MVP: [mvp/README.md](mvp/README.md)
+- MVP code: [harshit29-4/will-it-suit-me](https://github.com/harshit29-4/will-it-suit-me) (moved out of this repo's `mvp/` folder on 1 Dec 2026)
 
 Stack: Python · GitHub Actions · Groq · Supabase (Postgres + pgvector) · Next.js on Vercel. Free tiers only.
