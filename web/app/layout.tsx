@@ -63,13 +63,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Nav />
           </div>
         </header>
-        {/* The deck quotes a frozen snapshot; the site keeps collecting, so say why the numbers differ. */}
-        <p className="border-b border-border bg-tile">
-          <span className="mx-auto block max-w-6xl px-4 py-2 text-sm">
-            <strong>Reading the deck?</strong> It quotes the 27 Nov 2026 snapshot: 135,681 entries, 601 tagged in
-            depth, 10 themes. Collection runs daily, so the numbers here are newer and larger.
-          </span>
-        </p>
         <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 pb-24 sm:py-8">{children}</main>
         <footer className="border-t border-border bg-surface pb-20 sm:pb-0">
           <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
@@ -80,7 +73,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <p className="flex shrink-0 gap-4">
               <Link href="/how-it-works" className="underline underline-offset-2">How it works</Link>
               <Link href="/validation" className="underline underline-offset-2">Validation</Link>
-              <Link href="/interviews" className="underline underline-offset-2">Interviews</Link>
               <Link href="/health" className="underline underline-offset-2">Pipeline</Link>
             </p>
           </div>
