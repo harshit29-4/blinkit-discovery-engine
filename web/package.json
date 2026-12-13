@@ -11,6 +11,7 @@
     "eval:ask": "node --experimental-transform-types --no-warnings --env-file=.env.local --import ./scripts/ask-eval/register.mjs scripts/ask-eval/run.mts"
   },
   "dependencies": {
+    "marked": "^15.0.12",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"

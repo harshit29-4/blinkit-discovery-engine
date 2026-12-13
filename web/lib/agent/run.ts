@@ -196,10 +196,17 @@ async function groq(model: string, messages: Msg[], opts: { tools: boolean; json
     }
     throw new Error(`Groq ${model}: HTTP ${res.status} ${detail}`);
   }
-  const j = await res.json();
+  // A reply that isn't JSON or has no choices (free tiers do this under load) is one model's slip:
+  // move to the next model instead of failing the whole answer.
+  const j = await res.json().catch(() => null);
+  const message = j?.choices?.[0]?.message as { content: string | null; tool_calls?: ToolCall[] } | undefined;
+  if (!message) {
+    if (gemini) skipUntil.set(model, Date.now() + 60_000);
+    throw new ModelUnavailable(`${model}: empty or unreadable reply`);
+  }
   const usage: Usage = j.usage ?? {};
   return {
-    message: j.choices[0].message as { content: string | null; tool_calls?: ToolCall[] },
+    message,
     tin: usage.prompt_tokens ?? 0, tout: usage.completion_tokens ?? 0,
   };
 }
@@ -248,8 +255,12 @@ export async function answerQuestion(question: string, history: { role: "user" |
         }
         const next = models[models.indexOf(model) + 1];
         if (e instanceof Busy) e = new ModelUnavailable(`${model}: busy (per-minute limit)`);
-        if (e instanceof ModelUnavailable && next) {
-          fallback = fallback && fallback !== "main model at its limit" ? `${fallback}; ${e.message}` : e.message;
+        // Any failure of one model (limit, outage, malformed reply, unexpected HTTP error) hands the
+        // answer to the next one; only the last model's failure reaches the visitor.
+        if (next) {
+          const why = e instanceof ModelUnavailable ? e.message : `${model}: failed (${(e as Error)?.message?.slice(0, 80) ?? "unknown"})`;
+          if (!(e instanceof ModelUnavailable)) console.error("ask model failed", e);
+          fallback = fallback && fallback !== "main model at its limit" ? `${fallback}; ${why}` : why;
           model = next;
           continue;
         }

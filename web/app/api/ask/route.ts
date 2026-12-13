@@ -30,20 +30,31 @@ function visitorId(req: Request): string {
 }
 
 let overviewCache: { at: number; text: string } | null = null;
+/** One retry: on a cold database this count can hit the 3 s statement timeout once, then succeeds. */
+function retryOnce<T>(f: () => Promise<T>): Promise<T> {
+  return f().catch(() => new Promise<T>((res, rej) => setTimeout(() => f().then(res, rej), 500)));
+}
 async function overview(): Promise<string> {
   if (overviewCache && Date.now() - overviewCache.at < 10 * 60_000) return overviewCache.text;
+  // This is background context for the model, so it must never fail the answer: a slow count falls
+  // back to the last good text, or to the collected counts alone.
   const [counts, tagged] = await Promise.all([
-    getSourceCounts(),
-    rpc<{ value: string; entries: number }[]>("count_feedback", { group_by: "source" }),
+    retryOnce(() => getSourceCounts()).catch(() => null),
+    retryOnce(() => rpc<{ value: string; entries: number }[]>("count_feedback", { group_by: "source" })).catch(() => null),
   ]);
+  if ((!counts || !tagged) && overviewCache) return overviewCache.text;
+  if (!counts) return "collected entries from Google Play, the App Store, Reddit and YouTube; a random sample of " +
+    "relevant entries has been tagged by AI. Use the tools for counts.";
   const name: Record<string, string> = { play_store: "Google Play reviews", app_store: "App Store reviews",
     reddit_post: "Reddit posts", reddit_comment: "Reddit comments", reddit: "Reddit", youtube_comment: "YouTube comments" };
   const collected = counts.map((c) => `${c.items} ${name[c.source] ?? c.source}`).join(", ");
-  const taggedText = tagged.map((t) => `${t.entries} ${name[t.value] ?? t.value}`).join(", ") || "none yet";
+  const taggedText = tagged
+    ? tagged.map((t) => `${t.entries} ${name[t.value] ?? t.value}`).join(", ") || "none yet"
+    : "a sample (use the tools for its size)";
   const text = `collected entries: ${collected}. Of these, a random sample of relevant entries has been ` +
     `tagged by AI (barriers, categories, sentiment, funnel stage, etc.): ${taggedText}. Keyword search covers ` +
     `all collected entries; counts cover the tagged sample only.`;
-  overviewCache = { at: Date.now(), text };
+  if (tagged) overviewCache = { at: Date.now(), text }; // a partial overview is not reused
   return text;
 }
 

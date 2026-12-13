@@ -8,6 +8,7 @@ An AI-powered research engine that analyses public user feedback about Blinkit a
   - Deck (10 slides): [NL Blinkit.pdf](https://github.com/harshit29-4/will-it-suit-me/blob/main/deck/NL%20Blinkit.pdf)
   - Interviews (6) and their verdicts: [v9-summary.md](https://github.com/harshit29-4/will-it-suit-me/blob/main/docs/interviews/v9-summary.md)
   - Architecture: [part1-architecture.md](https://github.com/harshit29-4/will-it-suit-me/blob/main/docs/part1-architecture.md)
+- Interviews (6) and verdicts, as pages on the engine site: https://blinkit-discovery-engine-six.vercel.app/interviews (Markdown in `web/content/interviews/`, copied from the will-it-suit-me repo's `docs/`)
 - Walkthrough: [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md)
 - MVP code: [harshit29-4/will-it-suit-me](https://github.com/harshit29-4/will-it-suit-me) (moved out of this repo's `mvp/` folder on 1 Dec 2026)
 

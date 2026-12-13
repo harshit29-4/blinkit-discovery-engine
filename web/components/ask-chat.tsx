@@ -241,7 +241,11 @@ export function AskChat({ suggestions }: { suggestions: string[] }) {
     setBusy(true);
     setElapsed(0);
     try {
-      const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, history }) });
+      const send = () => fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, history }) });
+      let res = await send();
+      // A one-off server error (free-tier model hiccup) usually clears on a second try: retry once
+      // quietly before showing an error.
+      if (res.status === 500 || res.status === 502) res = await send();
       const data = await res.json().catch(() => ({ error: "The engine returned an unreadable response." }));
       setTurns((ts) => ts.map((t) => (t.id === id ? (res.ok ? { ...t, answer: data }
         : { ...t, error: data.error ?? `Request failed (${res.status}).`, limited: res.status === 429 }) : t)));
